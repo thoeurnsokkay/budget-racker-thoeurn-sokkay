@@ -1,0 +1,17 @@
+/* Custom styles for the gradient header and main container */
+.header-gradient {
+  background-image: linear-gradient(
+    to right bottom,
+    #6b21a8,
+    #8b5cf6
+  ); /* Deep Purple to Medium Purple */
+}
+.main-container {
+  max-width: 420px; /* Constrain the width as seen in the image */
+}
+/* Custom focus state for consistency */
+input:focus,
+select:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.5); /* Ring-like purple shadow */
+}
