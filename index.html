@@ -1,85 +1,100 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Persistent Budget Tracker</title>
-    <link rel="stylesheet" href="./src/asstes/css/output.css">
-    <link rel="stylesheet" href="./src/asstes/css/style.css">
-    <link rel="stylesheet" href="./src/asstes/js/script.js">
-    <!-- <script src="https://cdn.tailwindcss.com"></script> -->
-     <!-- <link rel="stylesheet" href="./src/assets/css/output.css"> -->
-    
-</head>
-<body class="bg-gray-100 flex justify-center items-start min-h-screen py-10">
-
-    <div class="main-container w-full bg-white rounded-xl shadow-2xl overflow-hidden">
-
-        <div class="header-gradient p-8 text-white text-center">
-            <h1 class="text-3xl font-extrabold tracking-tight mb-4">
-                Personal Budget Tracker
-            </h1>
-            <div class="bg-white/10 p-5 rounded-lg backdrop-blur-sm">
-                <p class="text-lg font-medium opacity-80">Current Balance</p>
-                <p id="current-balance" class="text-5xl font-bold text-green-300">
-                    $0.00
-                </p>
-            </div>
+    <link rel="stylesheet" href="./src/asstes/css/output.css" />
+    <link rel="stylesheet" href="./src/asstes/css/style.css" />
+    <link rel="stylesheet" href="./src/asstes/js/script.js" />
+  </head>
+  <body class="bg-gray-100 flex justify-center items-start min-h-screen py-10">
+    <div
+      class="main-container w-full bg-white rounded-xl shadow-2xl overflow-hidden"
+    >
+      <div class="header-gradient p-8 text-white text-center">
+        <h1 class="text-3xl font-extrabold tracking-tight mb-4">
+          Personal Budget Tracker
+        </h1>
+        <div class="p-5 rounded-lg backdrop-blur-sm">
+          <p class="text-lg font-medium opacity-80">Current Balance</p>
+          <p id="current-balance" class="text-5xl font-bold text-green-300">
+            $0.00
+          </p>
         </div>
-        
-        <div class="p-6">
-            
-            <div class="grid grid-cols-2 gap-4 mb-8">
-                
-                <div class="bg-green-50 p-4 rounded-xl shadow-md border-2 border-green-200 text-center">
-                    <p class="text-gray-600 text-sm font-semibold mb-1">Total Income</p>
-                    <p id="total-income" class="text-3xl font-bold text-green-600">
-                        $0.00
-                    </p>
-                </div>
-                
-                <div class="bg-red-50 p-4 rounded-xl shadow-md border-2 border-red-200 text-center">
-                    <p class="text-gray-600 text-sm font-semibold mb-1">Total Expenses</p>
-                    <p id="total-expenses" class="text-3xl font-bold text-red-600">
-                        $0.00
-                    </p>
-                </div>
-            </div>
+      </div>
 
-            <h2 class="text-xl font-bold text-gray-800 mb-4">
-                Add New Transaction
-            </h2>
-            
-            <form id="transaction-form" class="space-y-4">
-                <div>
-                    <label for="amount" class="block text-sm font-medium text-gray-700">
-                        Amount (+ for income, - for expense):
-                    </label>
-                    <input type="number" step="0.01" id="amount-input" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm placeholder-gray-400 text-lg" placeholder="e.g., 500 or -50" required>
-                </div>
-                
-                <div>
-                    <label for="remark" class="block text-sm font-medium text-gray-700">
-                        Remark / Note:
-                    </label>
-                    <input type="text" id="remark-input" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm placeholder-gray-400 text-lg" placeholder="e.g., Salary, Groceries" required>
-                </div>
-                
-                <button type="submit" class="w-full py-3 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold rounded-md shadow-lg transition duration-150 ease-in-out header-gradient">
-                    Add Entry
-                </button>
-            </form>
-            
-            <h2 class="text-xl font-bold text-gray-300 mt-8 mb-4">
-                Transaction History
-            </h2>
-            
-            <div id="transaction-history" class="space-y-3">
-            </div>
-            
+      <div class="p-6">
+        <div class="grid grid-cols-2 gap-4 mb-8">
+          <div
+            class="bg-green-50 p-4 rounded-xl shadow-md border-2 border-green-200 text-center"
+          >
+            <p class="text-gray-600 text-sm font-semibold mb-1">Total Income</p>
+            <p id="total-income" class="text-3xl font-bold text-green-600">
+              $0.00
+            </p>
+          </div>
+
+          <div
+            class="bg-red-50 p-4 rounded-xl shadow-md border-2 border-red-200 text-center"
+          >
+            <p class="text-gray-600 text-sm font-semibold mb-1">
+              Total Expenses
+            </p>
+            <p id="total-expenses" class="text-3xl font-bold text-red-600">
+              $0.00
+            </p>
+          </div>
         </div>
+
+        <h2 class="text-xl font-bold text-gray-800 mb-4">
+          Add New Transaction
+        </h2>
+
+        <form id="transaction-form" class="space-y-4">
+          <div>
+            <label for="amount" class="block text-sm font-medium text-gray-700">
+              Amount (+ for income, - for expense):
+            </label>
+            <input
+              type="number"
+              step="0.01"
+              id="amount-input"
+              class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm placeholder-gray-400 text-lg"
+              placeholder="e.g., 500 or -50"
+              required
+            />
+          </div>
+
+          <div>
+            <label for="remark" class="block text-sm font-medium text-gray-700">
+              Remark / Note:
+            </label>
+            <input
+              type="text"
+              id="remark-input"
+              class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm placeholder-gray-400 text-lg"
+              placeholder="e.g., Salary, Groceries"
+              required
+            />
+          </div>
+
+          <button
+            type="submit"
+            class="btn-entry w-full py-3 bg-blue-500 hover:bg-blue-800 text-white font-semibold rounded-md shadow-lg transition duration-150 ease-in-out header-gradient"
+          >
+            Add Entry
+          </button>
+        </form>
+
+        <h2 class="text-xl font-bold text-gray-300 mt-8 mb-4">
+          Transaction History
+        </h2>
+
+        <div id="transaction-history" class="space-y-3"></div>
+      </div>
     </div>
 
     <script src="./src/asstes/js/script.js"></script>
-</body>
+  </body>
 </html>
