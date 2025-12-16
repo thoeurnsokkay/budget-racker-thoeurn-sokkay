@@ -1,4 +1,11 @@
 const STORAGE_KEY = "budgetTrackerTransactions";
+const form = document.getElementById("transaction-form");
+const amountInput = document.getElementById("amount-input");
+const remarkInput = document.getElementById("remark-input");
+const historyContainer = document.getElementById("transaction-history");
+const balanceEl = document.getElementById("current-balance");
+const incomeEl = document.getElementById("total-income");
+const expensesEl = document.getElementById("total-expenses");
 
 const createStorageManager = (key) => {
   return {
@@ -7,20 +14,11 @@ const createStorageManager = (key) => {
   };
 };
 const storage = createStorageManager(STORAGE_KEY);
-
 let transactions = storage.load();
 const getNextId = () => {
   if (transactions.length === 0) return 1;
   return Math.max(...transactions.map((t) => t.id)) + 1;
 };
-
-const form = document.getElementById("transaction-form");
-const amountInput = document.getElementById("amount-input");
-const remarkInput = document.getElementById("remark-input");
-const historyContainer = document.getElementById("transaction-history");
-const balanceEl = document.getElementById("current-balance");
-const incomeEl = document.getElementById("total-income");
-const expensesEl = document.getElementById("total-expenses");
 
 const formatCurrency = (amount) => {
   const sign = amount >= 0 ? "+" : "-";
@@ -37,11 +35,9 @@ const updateApp = () => {
     .reduce((acc, t) => acc + Math.abs(t.amount), 0);
 
   const balance = totalIncome - totalExpenses;
-
   balanceEl.textContent = `$${balance.toFixed(2)}`;
   incomeEl.textContent = `$${totalIncome.toFixed(2)}`;
   expensesEl.textContent = `$${totalExpenses.toFixed(2)}`;
-
   renderTransactions();
   storage.save(transactions);
 };
@@ -56,7 +52,6 @@ const renderTransactions = () => {
     item.className = `flex justify-between items-center bg-white p-3 rounded-xl shadow-md border-l-4 ${
       isIncome ? "border-green-500" : "border-red-500"
     }`;
-
     item.innerHTML = `
       <div class="flex flex-col">
           <span class="text-base font-medium text-gray-800">${t.remark}</span>
